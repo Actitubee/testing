@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="de" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Launchly - Webseiten für Jedermann</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            dark: '#1e1b4b',
+                            primary: '#4f46e5',
+                            secondary: '#ec4899',
+                            accent: '#f59e0b',
+                            light: '#f3f4f6'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Poppins', 'sans-serif'],
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'float-delayed': 'float 6s ease-in-out 3s infinite',
+                        'bounce-slow': 'bounce 3s infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Poppins:wght@500;700;900&display=swap" rel="stylesheet">
+    <style>
+        .parallax-wrapper {
+            height: 100vh;
+            overflow-x: hidden;
+            overflow-y: auto;
+            perspective: 2px;
+        }
+        .parallax-section {
+            position: relative;
+            transform-style: preserve-3d;
+            z-index: -1;
+        }
+        .parallax-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            z-index: -1;
+            transform: translateZ(-1px) scale(1.5);
+            background-size: cover;
+            background-position: center;
+        }
+        .blob {
+            position: absolute;
+            filter: blur(40px);
+            z-index: 0;
+            opacity: 0.6;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased overflow-hidden">
+
+    <div class="parallax-wrapper">
+        
+        <!-- Navigation -->
+        <nav class="fixed w-full z-50 transition-all duration-300 bg-white/80 backdrop-blur-md border-b border-slate-200">
+            <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+                <a href="#" class="text-3xl font-display font-black text-transparent bg-clip-text bg-gradient-to-r from-brand-primary to-brand-secondary">
+                    Launchly
+                </a>
+                <div class="hidden md:flex space-x-8 font-medium text-slate-600">
+                    <a href="#features" class="hover:text-brand-primary transition-colors">Features</a>
+                    <a href="#pricing" class="hover:text-brand-primary transition-colors">Preise</a>
+                    <a href="#contact" class="px-6 py-2 bg-brand-primary text-white rounded-full hover:bg-brand-dark transition-all shadow-lg hover:shadow-brand-primary/50">Starten</a>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Hero Section -->
+        <header class="relative min-h-screen flex items-center justify-center pt-20 overflow-hidden parallax-section">
+            <div class="parallax-bg bg-gradient-to-b from-indigo-50 to-white"></div>
+            
+            <!-- Playful Background Elements -->
+            <div class="blob bg-brand-secondary w-96 h-96 rounded-full top-20 -left-20 animate-float mix-blend-multiply"></div>
+            <div class="blob bg-brand-accent w-96 h-96 rounded-full bottom-20 -right-20 animate-float-delayed mix-blend-multiply"></div>
+            <div class="blob bg-brand-primary w-80 h-80 rounded-full top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 animate-bounce-slow mix-blend-multiply opacity-30"></div>
+
+            <div class="container mx-auto px-6 relative z-10 text-center">
+                <h1 class="text-5xl md:text-7xl font-display font-black leading-tight mb-6">
+                    Wir bauen deine <br>
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-primary via-brand-secondary to-brand-accent">
+                        Traum-Webseite
+                    </span>
+                </h1>
+                <p class="text-xl md:text-2xl text-slate-600 mb-10 max-w-2xl mx-auto font-light">
+                    Einfach, schnell und wunderschön. Launchly bringt dein Business online – ohne Kopfschmerzen und für jedermann bezahlbar.
+                </p>
+                <div class="flex flex-col md:flex-row gap-4 justify-center">
+                    <a href="#contact" class="px-8 py-4 bg-brand-primary text-white text-lg font-bold rounded-full shadow-xl hover:shadow-2xl hover:scale-105 transition-all duration-300">
+                        Jetzt Projekt starten 🚀
+                    </a>
+                    <a href="#features" class="px-8 py-4 bg-white text-brand-dark text-lg font-bold rounded-full shadow-md hover:shadow-lg hover:bg-gray-50 transition-all duration-300">
+                        Mehr erfahren
+                    </a>
+                </div>
+            </div>
+
+            <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce">
+                <svg class="w-8 h-8 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+                </svg>
+            </div>
+        </header>
+
+        <!-- Features Section -->
+        <section id="features" class="py-24 bg-white relative z-10">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-20">
+                    <h2 class="text-4xl md:text-5xl font-display font-bold text-slate-800 mb-4">Warum Launchly?</h2>
+                    <p class="text-xl text-slate-600">Webdesign muss nicht kompliziert sein.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+                    <!-- Feature 1 -->
+                    <div class="group p-8 rounded-3xl bg-slate-50 border border-slate-100 hover:border-brand-primary/20 hover:shadow-2xl hover:shadow-brand-primary/10 transition-all duration-300 transform hover:-translate-y-2">
+                        <div class="w-16 h-16 bg-blue-100 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
+                            <span class="text-3xl">⚡</span>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-4 text-slate-800">Blitzschnell</h3>
+                        <p class="text-slate-600 leading-relaxed">
+                            Wir liefern deine fertige Webseite in Rekordzeit. Keine monatelangen Wartezeiten, sondern Ergebnisse, die du sofort nutzen kannst.
+                        </p>
+                    </div>
+
+                    <!-- Feature 2 -->
+                    <div class="group p-8 rounded-3xl bg-slate-50 border border-slate-100 hover:border-brand-secondary/20 hover:shadow-2xl hover:shadow-brand-secondary/10 transition-all duration-300 transform hover:-translate-y-2">
+                        <div class="w-16 h-16 bg-pink-100 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
+                            <span class="text-3xl">🎨</span>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-4 text-slate-800">Modernes Design</h3>
+                        <p class="text-slate-600 leading-relaxed">
+                            Keine verstaubten Templates. Wir nutzen modernste Technologien und Trends, damit deine Marke glänzt.
+                        </p>
+                    </div>
+
+                    <!-- Feature 3 -->
+                    <div class="group p-8 rounded-3xl bg-slate-50 border border-slate-100 hover:border-brand-accent/20 hover:shadow-2xl hover:shadow-brand-accent/10 transition-all duration-300 transform hover:-translate-y-2">
+                        <div class="w-16 h-16 bg-yellow-100 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
+                            <span class="text-3xl">📱</span>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-4 text-slate-800">100% Responsive</h3>
+                        <p class="text-slate-600 leading-relaxed">
+                            Deine Seite sieht auf jedem Gerät fantastisch aus. Ob Smartphone, Tablet oder Desktop – wir optimieren für alles.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Parallax Break Section -->
+        <section class="py-32 relative flex items-center justify-center parallax-section overflow-hidden">
+             <div class="parallax-bg bg-brand-primary"></div>
+             <div class="absolute inset-0 bg-gradient-to-r from-brand-primary to-brand-secondary opacity-90"></div>
+             
+             <!-- Floating shapes -->
+             <div class="absolute top-10 left-10 w-20 h-20 border-4 border-white/20 rounded-full animate-float"></div>
+             <div class="absolute bottom-10 right-10 w-32 h-32 border-4 border-white/20 rounded-full animate-float-delayed"></div>
+
+             <div class="container mx-auto px-6 relative z-10 text-center text-white">
+                 <h2 class="text-4xl md:text-6xl font-display font-black mb-8">Bereit durchzustarten?</h2>
+                 <p class="text-xl md:text-2xl mb-10 max-w-3xl mx-auto opacity-90">
+                     Lass uns gemeinsam etwas Großartiges erschaffen. Deine Idee, unsere Umsetzung.
+                 </p>
+                 <a href="#contact" class="inline-block px-10 py-5 bg-white text-brand-primary text-xl font-bold rounded-full shadow-xl hover:shadow-2xl hover:scale-105 transition-all duration-300">
+                     Kostenloses Gespräch vereinbaren
+                 </a>
+             </div>
+        </section>
+
+        <!-- Pricing Section -->
+        <section id="pricing" class="py-24 bg-slate-50 relative z-10">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-20">
+                    <h2 class="text-4xl md:text-5xl font-display font-bold text-slate-800 mb-4">Einfache Preise</h2>
+                    <p class="text-xl text-slate-600">Keine versteckten Kosten.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+                    <!-- Starter -->
+                    <div class="bg-white p-10 rounded-3xl shadow-lg border border-slate-100 hover:border-brand-primary transition-colors duration-300 relative overflow-hidden">
+                        <h3 class="text-2xl font-bold text-slate-800 mb-2">Starter</h3>
+                        <div class="text-4xl font-black text-brand-primary mb-6">499€</div>
+                        <p class="text-slate-500 mb-8">Perfekt für kleine Projekte und Portfolios.</p>
+                        <ul class="space-y-4 mb-8 text-slate-600">
+                            <li class="flex items-center"><svg class="w-5 h-5 text-green-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> One-Pager Design</li>
+                            <li class="flex items-center"><svg class="w-5 h-5 text-green-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> Mobile Optimiert</li>
+                            <li class="flex items-center"><svg class="w-5 h-5 text-green-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> Kontaktformular</li>
+                        </ul>
+                        <a href="#contact" class="block w-full py-3 px-6 bg-slate-100 text-slate-800 font-bold text-center rounded-xl hover:bg-brand-primary hover:text-white transition-all duration-300">Wählen</a>
+                    </div>
+
+                    <!-- Business -->
+                    <div class="bg-white p-10 rounded-3xl shadow-2xl border-2 border-brand-primary transform md:-translate-y-4 relative overflow-hidden">
+                        <div class="absolute top-0 right-0 bg-brand-primary text-white text-xs font-bold px-3 py-1 rounded-bl-lg">BELIEBT</div>
+                        <h3 class="text-2xl font-bold text-slate-800 mb-2">Business</h3>
+                        <div class="text-4xl font-black text-brand-primary mb-6">999€</div>
+                        <p class="text-slate-500 mb-8">Für Unternehmen, die wachsen wollen.</p>
+                        <ul class="space-y-4 mb-8 text-slate-600">
+                            <li class="flex items-center"><svg class="w-5 h-5 text-green-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> Bis zu 5 Unterseiten</li>
+                            <li class="flex items-center"><svg class="w-5 h-5 text-green-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> SEO Grundoptimierung</li>
+                            <li class="flex items-center"><svg class="w-5 h-5 text-green-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> CMS Integration</li>
+                            <li class="flex items-center"><svg class="w-5 h-5 text-green-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> Google Maps Integration</li>
+                        </ul>
+                        <a href="#contact" class="block w-full py-4 px-6 bg-brand-primary text-white font-bold text-center rounded-xl hover:bg-brand-dark transition-all duration-300 shadow-lg hover:shadow-brand-primary/40">Jetzt Starten</a>
+                    </div>
+
+                    <!-- E-Commerce -->
+                    <div class="bg-white p-10 rounded-3xl shadow-lg border border-slate-100 hover:border-brand-primary transition-colors duration-300 relative overflow-hidden">
+                        <h3 class="text-2xl font-bold text-slate-800 mb-2">Shop</h3>
+                        <div class="text-4xl font-black text-brand-primary mb-6">Ab 1999€</div>
+                        <p class="text-slate-500 mb-8">Verkaufe deine Produkte online.</p>
+                        <ul class="space-y-4 mb-8 text-slate-600">
+                            <li class="flex items-center"><svg class="w-5 h-5 text-green-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> Online Shop System</li>
+                            <li class="flex items-center"><svg class="w-5 h-5 text-green-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> Zahlungsanbindung</li>
+                            <li class="flex items-center"><svg class="w-5 h-5 text-green-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> Produktverwaltung</li>
+                        </ul>
+                        <a href="#contact" class="block w-full py-3 px-6 bg-slate-100 text-slate-800 font-bold text-center rounded-xl hover:bg-brand-primary hover:text-white transition-all duration-300">Anfragen</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="py-24 bg-white relative z-10">
+            <div class="container mx-auto px-6">
+                <div class="max-w-4xl mx-auto bg-brand-light rounded-3xl p-10 md:p-16 shadow-lg">
+                    <div class="text-center mb-10">
+                        <h2 class="text-3xl md:text-4xl font-display font-bold text-slate-800 mb-4">Erzähl uns von deinem Projekt</h2>
+                        <p class="text-slate-600">Fülle das Formular aus und wir melden uns innerhalb von 24 Stunden.</p>
+                    </div>
+
+                    <form class="space-y-6">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label for="name" class="block text-sm font-medium text-slate-700 mb-2">Name</label>
+                                <input type="text" id="name" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-primary focus:border-brand-primary outline-none transition-all" placeholder="Max Mustermann">
+                            </div>
+                            <div>
+                                <label for="email" class="block text-sm font-medium text-slate-700 mb-2">Email</label>
+                                <input type="email" id="email" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-primary focus:border-brand-primary outline-none transition-all" placeholder="max@beispiel.de">
+                            </div>
+                        </div>
+                        <div>
+                            <label for="message" class="block text-sm font-medium text-slate-700 mb-2">Nachricht</label>
+                            <textarea id="message" rows="4" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-primary focus:border-brand-primary outline-none transition-all" placeholder="Erzähl uns etwas über deine Idee..."></textarea>
+                        </div>
+                        <div class="text-center">
+                            <button type="submit" class="px-10 py-4 bg-brand-primary text-white text-lg font-bold rounded-full shadow-lg hover:shadow-xl hover:bg-brand-dark transition-all duration-300 transform hover:scale-105">
+                                Nachricht senden
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="bg-slate-900 text-white py-12 relative z-10">
+            <div class="container mx-auto px-6">
+                <div class="flex flex-col md:flex-row justify-between items-center">
+                    <div class="mb-6 md:mb-0">
+                        <span class="text-3xl font-display font-black text-white">Launchly</span>
+                        <p class="text-slate-400 mt-2">Wir machen das Internet schöner.</p>
+                    </div>
+                    <div class="flex space-x-6">
+                        <a href="#" class="text-slate-400 hover:text-white transition-colors">Impressum</a>
+                        <a href="#" class="text-slate-400 hover:text-white transition-colors">Datenschutz</a>
+                        <a href="#" class="text-slate-400 hover:text-white transition-colors">AGB</a>
+                    </div>
+                </div>
+                <div class="border-t border-slate-800 mt-8 pt-8 text-center text-slate-500 text-sm">
+                    &copy; 2023 Launchly. Alle Rechte vorbehalten.
+                </div>
+            </div>
+        </footer>
+
+    </div>
+
+    <script>
+        // Simple script to handle smooth scrolling offset
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
